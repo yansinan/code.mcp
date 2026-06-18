@@ -6,14 +6,16 @@
 
 ## 仓库范围
 
-MCP 服务仓库模板。用于快速初始化一个新的 MCP 服务。
+**code.mcp** — 代码工程技能 MCP 知识库服务。
+
+将 workspace/skills 中已验证的成熟代码工作流暴露为 MCP 工具，供 AI Agent 按需调用。
 
 **目录结构：**
 
 ```
-template.mcp/
+code.mcp/
 ├── mcp-server.py       # Stdio MCP 服务器（主入口）
-├── skills/             # 内容目录（MCP 工具暴露的数据）
+├── skills/             # 技能知识库（每个子目录一个技能）
 ├── scripts/            # 辅助脚本
 ├── configs/            # 参考配置
 ├── docs/               # 文档与笔记
@@ -21,6 +23,26 @@ template.mcp/
 ├── AGENTS.md           # 本文件
 └── README.md
 ```
+
+---
+
+## 技能更新流程
+
+### 技能来源
+
+- 主源：`/home/dr/workspace/skills/`
+- 同步策略：手动从 workspace/skills 复制到本仓库 skills/
+- 当 workspace/skills 更新时，需要同步更新本仓库
+
+### 添加新技能
+
+1. 在 `skills/` 下创建子目录
+2. 编写 `SKILL.md`（含 frontmatter: name, description, tags）
+3. 验证 `mcp-server.py` 能扫描到新技能
+
+### 修改现有技能
+
+直接编辑 `skills/<name>/SKILL.md` 即可，`load_entries()` 自动读取最新内容。
 
 ---
 
@@ -58,18 +80,12 @@ template.mcp/
 - 保持 MCP 协议主循环（`main()` 函数）不变
 - 按需扩展 `load_entries()`、`handle_list_tools()`、`handle_call_tool()`
 
-### 添加内容
+### 测试 MCP 服务
 
-- 每个内容条目一个子目录，内含 SKILL.md / index.md / README.md
-- 如需更改文件扫描逻辑，修改 `load_entries()`
-
-### 搜索优先级
-
-1. `man <component>` / `<command> --help`
-2. 搜索 `<component> official documentation`
-3. 搜索 `<component> <error/feature> site:github.com`
-4. 本仓库已有内容
-5. 其他网络搜索
+```bash
+# 验证能正常列出工具
+echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{}}}' | python3 mcp-server.py
+```
 
 ---
 

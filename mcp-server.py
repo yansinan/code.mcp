@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """
-template.mcp MCP Server — 通用的 Stdio MCP 服务器骨架。
+code.mcp MCP Server — 代码工程技能知识库服务。
+
+将成熟的代码相关技能（调试、测试、规划、审查等）暴露为 MCP 工具，
+供 AI Agent 按需调用获取工作流指导。
 
 协议：MCP JSON-RPC over stdio（符合 MCP 2025-03-26 规范）
 生命周期：
@@ -9,15 +12,7 @@ template.mcp MCP Server — 通用的 Stdio MCP 服务器骨架。
   3. client → tools/list → server → tools[]
   4. client → tools/call → server → content[]
 
-===== ⚠️ 定制指南 =====
-使用此模板创建新 MCP 仓库时：
-
-1. 修改 SERVER_INFO["name"] 和 SERVER_INFO["version"]
-2. 修改 CONTENT_DIR 指向你仓库的内容目录
-3. 修改 load_entries() 函数扫描你的内容结构
-4. 修改 handle_list_tools() 暴露哪些工具
-5. 修改 handle_call_tool() 返回什么内容
-6. 按需扩展 CAPABILITIES（添加 resources / prompts 支持）
+技能来源：workspace/skills 中已验证的成熟代码工作流
 ======================
 """
 
@@ -29,8 +24,8 @@ from pathlib import Path
 
 # 服务器元信息
 SERVER_INFO = {
-    "name": "template-mcp",       # ← 改为你的服务名
-    "version": "1.0.0",           # ← 改为你的版本号
+    "name": "code-mcp",
+    "version": "0.1.0",
 }
 
 # 服务器能力声明（仅 tools 时保留此结构，如需 resources/prompts 请扩展）
