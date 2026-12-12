@@ -295,3 +295,5 @@ source: https://github.com/jnMetaCode/superpowers-zh
 - 随意修复方法：2-3 小时反复折腾
 - 一次修复成功率：95% vs 40%
 - 引入新 bug：几乎为零 vs 经常发生
+
+> MCP 调用：`{"list": true}` 列全部附件，`{"file": "references/x.md"}` 读附件（可只写文件名），`{"grep": "正则"}` 搜附件内容，留空返回本正文。

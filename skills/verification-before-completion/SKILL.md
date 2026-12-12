@@ -163,3 +163,5 @@ source: https://github.com/jnMetaCode/superpowers-zh
 |---|---|
 | `references/architecture-compliance.md` | 跨层规则检查表 + V→U→C 修复模式 |
 | `references/browser-testing-with-debug-api.md` | 浏览器端 debug API 全流程测试指南 |
+
+> MCP 调用：`{"list": true}` 列全部附件，`{"file": "references/x.md"}` 读附件（可只写文件名），`{"grep": "正则"}` 搜附件内容，留空返回本正文。

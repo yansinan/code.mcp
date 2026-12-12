@@ -189,3 +189,5 @@ See `references/codebase-first-design-workflow.md` for the "investigate existing
 
 如果他们同意使用伴侣，在继续之前阅读详细指南：
 `skills/brainstorming/visual-companion.md`
+
+> MCP 调用：`{"list": true}` 列全部附件，`{"file": "references/x.md"}` 读附件（可只写文件名），`{"grep": "正则"}` 搜附件内容，留空返回本正文。

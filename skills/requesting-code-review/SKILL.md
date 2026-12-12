@@ -102,3 +102,5 @@ HEAD_SHA=$(git rev-parse HEAD)
 - 要求澄清
 
 参见模板：requesting-code-review/code-reviewer.md
+
+> MCP 调用：`{"list": true}` 列全部附件，`{"file": "references/x.md"}` 读附件（可只写文件名），`{"grep": "正则"}` 搜附件内容，留空返回本正文。

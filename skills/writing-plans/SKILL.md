@@ -151,3 +151,5 @@ git commit -m "feat: add specific feature"
 **如果选择内联执行：**
 - **必需子技能：** 使用 superpowers:executing-plans
 - 批量执行并设有检查点供审查
+
+> MCP 调用：`{"list": true}` 列全部附件，`{"file": "references/x.md"}` 读附件（可只写文件名），`{"grep": "正则"}` 搜附件内容，留空返回本正文。

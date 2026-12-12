@@ -276,3 +276,5 @@ digraph process {
 
 **替代工作流：**
 - **superpowers:executing-plans** - 用于并行会话而非同会话执行
+
+> MCP 调用：`{"list": true}` 列全部附件，`{"file": "references/x.md"}` 读附件（可只写文件名），`{"grep": "正则"}` 搜附件内容，留空返回本正文。
